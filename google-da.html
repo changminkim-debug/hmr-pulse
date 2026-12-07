@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>한끼통살 · 구글 DA 성과</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 <style>
@@ -84,7 +83,6 @@ body.m-tiktok .band-logo{padding:0;background:#000}
 .notice.show{display:block}
 .h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .h2 .t{font-size:17px;font-weight:800;letter-spacing:-.3px;color:#111}
-.h2 .ic{font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#111;align-self:center;margin-right:-4px;font-variation-settings:'FILL' 1,'wght' 500;-webkit-font-feature-settings:'liga';user-select:none} /* 11/25 사용자: 섹션마다 검은 아이콘 */
 .h2 .s{font-size:13px;color:var(--faint)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 
@@ -123,7 +121,6 @@ body.m-tiktok .band-logo{padding:0;background:#000}
 .crumb a{color:var(--ac);cursor:pointer;text-decoration:none}
 .crumb a:hover{text-decoration:underline}
 .crumb .cur{color:var(--ink);font-weight:600}
-.twin{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:12px;align-items:start}
 .box-t{font-size:13px;font-weight:700;color:var(--ink);padding:10px 14px 0;display:flex;justify-content:space-between}
 .box-t span{color:var(--faint);font-weight:400}
 .tscroll{overflow:auto;max-height:620px}
@@ -142,12 +139,10 @@ td.l{text-align:left}
 .tscroll tr.tot td.l:first-child{background:#fafbfc}
 .tscroll tr.row:hover td.l:first-child,.tscroll tr.hov td.l:first-child{background:#f5f7fb}
 td.nm{max-width:240px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;padding-top:7px;padding-bottom:7px}
-.twin .right td.nm{max-width:105px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #left-scroll td,#left-scroll th,#right-scroll td,#right-scroll th{padding-left:7px;padding-right:7px}
 /* 박스 끝에 숫자가 붙지 않게 첫/마지막 칸 여백 */
 #left-scroll td:first-child,#left-scroll th:first-child,#right-scroll td:first-child,#right-scroll th:first-child,#daily-box td:first-child,#daily-box th:first-child{padding-left:18px}
 #left-scroll td:last-child,#left-scroll th:last-child,#right-scroll td:last-child,#right-scroll th:last-child,#daily-box td:last-child,#daily-box th:last-child{padding-right:18px}
-.twin .right th,.twin .right td{padding-left:8px;padding-right:8px}
 td.nm .up{display:block;font-size:12px;color:var(--faint);line-height:1.1;overflow:hidden;text-overflow:ellipsis}
 td.nm .main{display:block;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
 tr.row{cursor:pointer}
@@ -218,7 +213,6 @@ td.btncell{width:1%;padding-left:2px}
 
 @media(max-width:1280px){
   .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .twin{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   #left-scroll,#right-scroll{overflow-x:auto}
@@ -239,6 +233,103 @@ td.btncell{width:1%;padding-left:2px}
   .chart-panel{padding:12px 10px 10px}
   td.nm{max-width:170px}
   .modal-ov{padding:6px}
+}
+
+/* ── 2026-12-07 화면 정리 (사용자 지정): 메타 광고 대시보드 톤 — 흰 바탕·옅은 선·둥근 카드·알약 버튼·파랑, 제목은 ①②③ + 낮은 굵기.
+   맨 위 매체 색 띠는 그대로. 위 규칙을 덮어쓰는 블록이라 항상 style 맨 끝에 둔다 ── */
+.dt-hide{display:none!important}
+:root{--ink:#1d1d1f;--ink2:#333;--mute:#6e6e73;--faint:#86868b;--line:#e0e0e0;--line2:#f0f0f0;--bg:#fff;--ac:#0066cc;--ac-soft:#e8f0fb;--good:#2a9e4b;--bad:#d23a3a;--soft:#f5f5f7}
+body{font-size:14px}
+.band-title{font-weight:700}
+.wrap{gap:22px;padding-top:22px}
+.wrap>section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.wrap>section .panel{border:none;border-radius:0;overflow:visible}
+/* 제목: ①②③ (보이는 섹션만 차례로 번호) */
+@counter-style dtc{system:fixed;symbols:'①' '②' '③' '④' '⑤' '⑥' '⑦' '⑧' '⑨';suffix:' '}
+.wrap{counter-reset:dts}
+.wrap>section>.h2{counter-increment:dts;margin-bottom:16px}
+.wrap>section>.h2 .t::before{content:counter(dts,dtc)' ';font-weight:400}
+.h2 .t{font-size:19px;font-weight:600;letter-spacing:-.4px;color:var(--ink)}
+.h2 .s{color:var(--mute)}
+/* 알약 버튼 */
+.tabs{border:none;background:none;gap:6px;overflow:visible;flex-wrap:wrap}
+.tabs button,.tabs button:first-child{border:none;border-radius:999px;background:var(--soft);color:var(--mute);padding:6px 15px;font-size:13px;font-weight:500}
+.tabs button:hover{color:var(--ink)}
+.tabs button.active{background:var(--ac);color:#fff;font-weight:600}
+.seg{background:var(--soft);border-radius:999px}
+.seg button{border-radius:999px;font-weight:500}
+.seg button.active{font-weight:600}
+.custom-tog{border-radius:999px;border-color:var(--line);font-weight:500}
+.chip{border-color:var(--line);font-weight:500}
+.lnk{font-weight:500}
+/* KPI */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.kpi{background:var(--soft);border:1px solid transparent;border-radius:14px;padding:14px 16px 13px}
+.kpi:hover{box-shadow:none;border-color:var(--ac);transform:none}
+.kpi.sel{background:#fff;border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.kpi .l{font-weight:500}
+.kpi .v{font-weight:600}
+.chart-panel{padding:0}
+/* 표 */
+th{font-weight:500;color:var(--mute);border-bottom:1px solid var(--line)}
+td{height:42px}
+tr.tot td{font-weight:600}
+.r,td.hl .r{font-weight:600}
+.r.plain{font-weight:500}
+.box-t{padding:0 0 6px;justify-content:flex-end;font-weight:500}
+.crumb .cur,.foot b{font-weight:500}
+#left-scroll{overflow-x:auto}
+#left-scroll td:first-child,#left-scroll th:first-child,#daily-box td:first-child,#daily-box th:first-child{padding-left:8px}
+tr.row:hover td,tr.hov td,.tscroll tr.row:hover td.l:first-child,.tscroll tr.hov td.l:first-child{background:var(--soft)}
+tr.tot td,.tscroll tr.tot td.l:first-child{background:#fafafc}
+tr.sel td,.tscroll tr.sel td.l:first-child{background:var(--ac-soft)}
+td.hl{background:rgba(0,102,204,.045)}
+tr.tot td.hl{background:rgba(0,102,204,.08)}
+tr.row:hover td.hl,tr.hov td.hl{background:rgba(0,102,204,.09)}
+.place-tbl td.l{font-weight:500}
+.place-mx td.best{font-weight:600}
+.place-note{padding:12px 2px 0}
+.tbl-head{margin-bottom:12px}
+/* ④ 세그먼트 상세 — 지면·연령·성별·시간대를 탭 하나로, 품목/캠페인별 표는 접어둠 */
+.seg-dim{margin-top:14px}
+.dim-sub{font-size:13px;color:var(--mute);margin-bottom:8px}
+.dt-more{display:block;margin:12px 2px}
+/* 소재 상세 창 (가운데) + 캠페인 일자별 창 */
+.modal{border-radius:18px}
+.dt-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;align-items:center;justify-content:center;padding:20px}
+.dt-ov.show{display:flex}
+.dt-modal{background:#fff;border-radius:18px;width:100%;max-width:1320px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dt-hd{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,var(--band) 0%,var(--band2) 100%);border-radius:18px 18px 0 0;padding:18px 26px;display:flex;align-items:center;gap:12px}
+.dt-nm{color:#fff;font-size:17px;font-weight:600;letter-spacing:-.2px;overflow-wrap:anywhere}
+.dt-up{color:var(--band-mute);font-size:12.5px;margin-top:3px}
+.dt-bdg{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
+.dt-x{margin-left:auto;border:none;background:none;color:rgba(255,255,255,.7);font:400 24px/1 inherit;font-family:inherit;padding:2px 8px;border-radius:8px;cursor:pointer}
+.dt-x:hover{color:#fff;background:rgba(255,255,255,.12)}
+.dt-det{padding:6px 26px 24px}
+.dt-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+.dt-ctl .lb{font-size:12px;font-weight:500;color:var(--faint)}
+.dt-ctl input[type=date]{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:500 13px inherit;font-family:inherit;color:var(--ink);background:#fff}
+.dt-ctl .rg{font-size:12.5px;color:var(--mute);margin-left:4px}
+.dt-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.dt-k>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.dt-k>div.on{border-color:var(--ac)}
+.dt-k .l{font-size:11.5px;font-weight:500;color:var(--mute);white-space:nowrap}
+.dt-k>div.on .l{color:var(--ac)}
+.dt-k .v{font-size:18px;font-weight:600;letter-spacing:-.5px;margin-top:3px;white-space:nowrap}
+.dt-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.dt-ch{position:relative;height:230px}
+.dt-tb{overflow-x:auto;margin-top:10px}
+.dt-tb th{position:static;cursor:default}
+.dt-tb td.l{font-weight:500}
+.dt-note{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.5}
+.dt-note b{color:#9b6829;font-weight:600}
+@media(max-width:760px){
+  .wrap>section{padding:16px 14px;border-radius:14px}
+  .h2 .t{font-size:17px}
+  .dt-ov{padding:8px}
+  .dt-hd{padding:14px 16px}
+  .dt-det{padding:4px 14px 18px}
+  .dt-k{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -314,12 +405,12 @@ td.btncell{width:1%;padding-left:2px}
   <div class="notice" id="notice"></div>
 
   <section>
-    <div class="h2"><span class="ic" aria-hidden="true">monitoring</span><span class="t">핵심 지표</span><span class="s" id="kpi-sub"></span></div>
+    <div class="h2"><span class="t">핵심 지표</span><span class="s" id="kpi-sub"></span></div>
     <div class="kpis" id="kpis"></div>
   </section>
 
   <section>
-    <div class="h2"><span class="ic" aria-hidden="true">bar_chart</span><span class="t" id="chart-title">일자별 Cafe24 ROAS</span><span class="s" id="chart-sub"></span></div>
+    <div class="h2"><span class="t" id="chart-title">일자별 Cafe24 ROAS</span><span class="s" id="chart-sub"></span></div>
     <div class="panel chart-panel">
       <div class="chart-wrap"><canvas id="trend-chart"></canvas></div>
       <div class="foot"><div id="chart-insight"></div><button class="lnk" id="daily-toggle" onclick="toggleDailyTable()">일자별 표 펼치기 ▾</button></div>
@@ -328,77 +419,76 @@ td.btncell{width:1%;padding-left:2px}
   </section>
 
   <section>
-    <div class="h2"><span class="ic" aria-hidden="true">table_chart</span><span class="t">성과 상세</span><span class="s">행을 누르면 한 단계 아래로 · 헤더를 누르면 정렬</span></div>
+    <div class="h2"><span class="t">성과 상세</span><span class="s">행을 누르면 한 단계 아래로 · 헤더를 누르면 정렬</span></div>
     <div class="tbl-head">
       <div class="tabs" id="view-tabs"></div>
       <div class="crumb" id="crumb"></div>
     </div>
-    <div class="twin">
-      <div class="panel left"><div class="box-t">전환 지표 <span id="left-sub"></span></div><div class="tscroll" id="left-scroll"><table id="t-left"></table></div></div>
-      <div class="panel right"><div class="box-t">유입 지표</div><div class="tscroll" id="right-scroll"><table id="t-right"></table></div></div>
-    </div>
+    <div class="panel"><div class="box-t"><span id="left-sub"></span></div><div class="tscroll" id="left-scroll"><table id="t-left"></table></div></div>
   </section>
 
-  <section id="place-sec">
-    <div class="h2"><span class="ic" aria-hidden="true">smart_display</span><span class="t">지면별 효율</span><span class="s" id="place-sub"></span></div>
-    <div class="panel"><div class="tscroll"><table class="place-tbl" id="place-t"></table></div><div class="place-note" id="place-note"></div></div>
-    <div class="tbl-head" style="margin-top:14px">
-      <div class="tabs" id="place-tabs"></div>
-      <div class="crumb" id="place-crumb"></div>
+  <section id="seg-sec">
+    <div class="h2"><span class="t">세그먼트 상세</span><span class="s">지면, 연령, 성별, 시간대 중 하나씩 · 위 기간과 품목 필터를 따름</span></div>
+    <div class="tabs" id="seg-tabs"></div>
+    
+    <div class="seg-dim" id="place-sec">
+      <div class="dim-sub" id="place-sub"></div>
+      <div class="tscroll"><table class="place-tbl" id="place-t"></table></div><div class="place-note" id="place-note"></div>
+      <button class="lnk dt-more" id="place-more"></button>
+      <div id="place-mxbox">
+        <div class="tbl-head"><div class="tabs" id="place-tabs"></div><div class="crumb" id="place-crumb"></div></div>
+        <div class="tscroll"><table class="place-mx" id="place-mx"></table></div>
+      </div>
     </div>
-    <div class="panel"><div class="tscroll"><table class="place-mx" id="place-mx"></table></div></div>
-  </section>
-
-  <section id="age-sec">
-    <div class="h2"><span class="ic" aria-hidden="true">groups</span><span class="t">연령별 효율</span><span class="s" id="age-sub"></span></div>
-    <div class="panel"><div class="tscroll"><table class="place-tbl" id="age-t"></table></div><div class="place-note" id="age-note"></div></div>
-    <div class="tbl-head" style="margin-top:14px">
-      <div class="tabs" id="age-tabs"></div>
-      <div class="crumb" id="age-crumb"></div>
+    <div class="seg-dim" id="age-sec">
+      <div class="dim-sub" id="age-sub"></div>
+      <div class="tscroll"><table class="place-tbl" id="age-t"></table></div><div class="place-note" id="age-note"></div>
+      <button class="lnk dt-more" id="age-more"></button>
+      <div id="age-mxbox">
+        <div class="tbl-head"><div class="tabs" id="age-tabs"></div><div class="crumb" id="age-crumb"></div></div>
+        <div class="tscroll"><table class="place-mx" id="age-mx"></table></div>
+      </div>
     </div>
-    <div class="panel"><div class="tscroll"><table class="place-mx" id="age-mx"></table></div></div>
-  </section>
-
-  <section id="gender-sec">
-    <div class="h2"><span class="ic" aria-hidden="true">wc</span><span class="t">성별 효율</span><span class="s" id="gender-sub"></span></div>
-    <div class="panel"><div class="tscroll"><table class="place-tbl" id="gender-t"></table></div><div class="place-note" id="gender-note"></div></div>
-    <div class="tbl-head" style="margin-top:14px">
-      <div class="tabs" id="gender-tabs"></div>
-      <div class="crumb" id="gender-crumb"></div>
+    <div class="seg-dim" id="gender-sec">
+      <div class="dim-sub" id="gender-sub"></div>
+      <div class="tscroll"><table class="place-tbl" id="gender-t"></table></div><div class="place-note" id="gender-note"></div>
+      <button class="lnk dt-more" id="gender-more"></button>
+      <div id="gender-mxbox">
+        <div class="tbl-head"><div class="tabs" id="gender-tabs"></div><div class="crumb" id="gender-crumb"></div></div>
+        <div class="tscroll"><table class="place-mx" id="gender-mx"></table></div>
+      </div>
     </div>
-    <div class="panel"><div class="tscroll"><table class="place-mx" id="gender-mx"></table></div></div>
-  </section>
-
-  <section id="hour-sec">
-    <div class="h2"><span class="ic" aria-hidden="true">schedule</span><span class="t">시간대별 효율</span><span class="s" id="hour-sub"></span></div>
-    <div class="panel"><div class="tscroll"><table class="place-tbl" id="hour-t"></table></div><div class="place-note" id="hour-note"></div></div>
-    <div class="tbl-head" style="margin-top:14px">
-      <div class="tabs" id="hour-tabs"></div>
-      <div class="crumb" id="hour-crumb"></div>
+    <div class="seg-dim" id="hour-sec">
+      <div class="dim-sub" id="hour-sub"></div>
+      <div class="tscroll"><table class="place-tbl" id="hour-t"></table></div><div class="place-note" id="hour-note"></div>
+      <button class="lnk dt-more" id="hour-more"></button>
+      <div id="hour-mxbox">
+        <div class="tbl-head"><div class="tabs" id="hour-tabs"></div><div class="crumb" id="hour-crumb"></div></div>
+        <div class="tscroll"><table class="place-mx" id="hour-mx"></table></div>
+      </div>
     </div>
-    <div class="panel"><div class="tscroll"><table class="place-mx" id="hour-mx"></table></div></div>
   </section>
 
   <section id="shop-sec" style="display:none">
     <div class="shop-sum" id="shop-test" style="margin-bottom:18px"></div>
-    <div class="h2"><span class="ic" aria-hidden="true">inventory_2</span><span class="t">상품별 성과</span><span class="s" id="sp-sub"></span></div>
+    <div class="h2"><span class="t">상품별 성과</span><span class="s" id="sp-sub"></span></div>
     <div class="shop-sum" id="sp-sum"></div>
     <div class="shop-tools"><div class="tabs" id="sp-tabs"></div><input id="sp-q" placeholder="상품명·상품번호 검색"></div>
     <div class="panel"><div class="tscroll"><table id="t-sp"></table></div><div id="sp-more"></div></div>
-    <div class="h2" style="margin-top:22px"><span class="ic" aria-hidden="true">shopping_cart</span><span class="t">구매 흐름 · 광고에 보인 상품 → 실제로 산 상품</span><span class="s" id="fl-sub"></span></div>
+    <div class="h2" style="margin-top:22px"><span class="t">구매 흐름 · 광고에 보인 상품 → 실제로 산 상품</span><span class="s" id="fl-sub"></span></div>
     <div class="shop-sum" id="fl-sum"></div>
     <div class="panel"><div class="tscroll"><table id="t-fl"></table></div></div>
-    <div class="h2" style="margin-top:22px"><span class="ic" aria-hidden="true">search</span><span class="t">검색어</span><span class="s" id="st-sub"></span></div>
+    <div class="h2" style="margin-top:22px"><span class="t">검색어</span><span class="s" id="st-sub"></span></div>
     <div class="shop-sum" id="st-sum"></div>
     <div class="shop-tools"><div class="tabs" id="st-tabs"></div><input id="st-q" placeholder="검색어 찾기"></div>
     <div class="panel"><div class="tscroll"><table id="t-st"></table></div><div id="st-more"></div></div>
-    <div class="h2" style="margin-top:22px"><span class="ic" aria-hidden="true">fact_check</span><span class="t">피드 점검</span><span class="s" id="fd-sub"></span></div>
+    <div class="h2" style="margin-top:22px"><span class="t">피드 점검</span><span class="s" id="fd-sub"></span></div>
     <div class="shop-sum" id="fd-sum"></div>
     <div class="shop-tools"><div class="tabs" id="fd-tabs"></div><input id="fd-q" placeholder="상품명·상품번호 검색"></div>
     <div class="panel"><div class="tscroll"><table id="t-fd"></table></div><div id="fd-more"></div></div>
   </section>
 
-  <div class="ft">한끼통살 퍼포먼스 대시보드 · 자동 생성 2026. 12. 7. 오전 9:29:43</div>
+  <div class="ft">한끼통살 퍼포먼스 대시보드 · 자동 생성 2026. 12. 7. 오후 4:38:38</div>
 </main>
 
 <div class="modal-ov" id="modal-ov" onclick="if(event.target===this) closeCampaignModal()">
@@ -409,6 +499,10 @@ td.btncell{width:1%;padding-left:2px}
       <div class="tscroll" style="max-height:380px;margin-top:12px;border:1px solid var(--line);border-radius:8px"><table id="modal-table"></table></div>
     </div>
   </div>
+</div>
+
+<div class="dt-ov" id="dt-ov" onclick="if(event.target===this) closeAdModal()">
+  <div class="dt-modal" role="dialog" aria-modal="true"><div class="dt-hd" id="dt-hd"></div><div class="dt-det" id="dt-det"></div></div>
 </div>
 
 <script>
@@ -464,7 +558,7 @@ document.getElementById('target-roas-input').addEventListener('input', function 
 
 /* ── 포맷 ── */
 function h(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-// 숫자 표기 (2026-10-14 사용자 지정): KPI·성과 상세는 소수점 없이 반올림, "일자별 표 펼치기"만 온전한 숫자(FULL_NUM)
+// 숫자 표기 (2026-10-14 사용자 지정): KPI·성과 상세는 소수점 없이 반올림, "일자별 표 펼치기"만 온전한 숫자(FULL_NUM) — 단 ROAS 는 12/07부터 어디서든 소수점 없이
 var FULL_NUM = false;
 function manWon(n) { // 1억 이상 "1억 3,526만", 1만 이상 "3,392만", 미만 "8,500원"
   n = Math.round(n || 0); var a = Math.abs(n), sg = n < 0 ? '-' : '';
@@ -482,7 +576,7 @@ function kpiWon(n) {
 }
 function cnt(n) { n = Math.round(n || 0); return n.toLocaleString(); }
 function cnt2(n) { n = n || 0; return FULL_NUM ? n.toLocaleString(undefined, { maximumFractionDigits: 2 }) : Math.round(n).toLocaleString(); }
-function pct(n) { return isFinite(n) ? (FULL_NUM ? (Math.round(n * 10) / 10).toFixed(1) : Math.round(n)) + '%' : '-'; }
+function pct(n) { return isFinite(n) ? Math.round(n) + '%' : '-'; } // ROAS 는 일자별 표에서도 소수점 없이 (2026-12-07 사용자)
 function pct2(n) { return (n || 0).toFixed(2) + '%'; }
 function roasCell(r, hasCost) { if (!hasCost) return '<span class="r none">-</span>'; return '<span class="r plain">' + pct(r) + '</span>'; }
 // 날짜 + 요일 한 글자 — "10/13 월"
@@ -924,14 +1018,6 @@ function headHtml(cols, labelTitle, withBtn) {
 function nameCell(x) {
   return '<td class="l nm" title="' + h(x.raw || x.name) + '">' + (x.up ? '<span class="up">' + h(x.up) + '</span>' : '') + '<span class="main">' + h(x.name) + x.badge + '</span></td>';
 }
-// 두 박스(전환·유입)의 같은 행 높이를 맞춘다 — 이름 줄바꿈으로 어긋나는 것 방지
-function syncRowHeights() {
-  var L = document.querySelectorAll('#t-left tbody tr'), R = document.querySelectorAll('#t-right tbody tr');
-  for (var i = 0; i < L.length && i < R.length; i++) { L[i].style.height = R[i].style.height = ''; }
-  if (window.innerWidth <= 1280) return; // 위아래로 쌓이는 폭에선 맞출 필요 없음
-  for (var j = 0; j < L.length && j < R.length; j++) { var hgt = Math.max(L[j].offsetHeight, R[j].offsetHeight); L[j].style.height = R[j].style.height = hgt + 'px'; }
-}
-window.addEventListener('resize', function () { clearTimeout(window.__srh); window.__srh = setTimeout(syncRowHeights, 150); });
 function renderPerf() {
   if (VIEW === 'owner' && CUR_MEDIA !== 'google') VIEW = 'product';
   if (VIEW !== 'ad' || CUR_MEDIA !== 'google') { DRILL.adId = null; DRILL.adGroupId = null; DRILL.adCamp = null; } // 소재 선택은 구글 DA 소재 보기에서만
@@ -969,22 +1055,19 @@ function renderPerf() {
   var tm = metrics(tot);
   var unitT = VIEW === 'product' ? '품목' : VIEW === 'campaign' ? '캠페인' : VIEW === 'owner' ? '담당자' : '소재';
   var withBtn = VIEW === 'campaign';
-  document.getElementById('left-sub').textContent = rows.length + '개 ' + unitT + (VIEW !== 'ad' ? ' · 행 클릭 시 하위로' : CUR_MEDIA === 'google' ? ' · 소재를 누르면 아래 지면·연령·성별·시간이 그 소재 기준으로 (다시 누르면 해제)' : '');
+  document.getElementById('left-sub').textContent = rows.length + '개 ' + unitT + (VIEW !== 'ad' ? ' · 행 클릭 시 하위로' : CUR_MEDIA === 'google' ? ' · 소재를 누르면 그 소재의 기간별 성과와 세그먼트가 창으로 열립니다' : '');
 
-  var totL = '<tr class="tot noclick"><td class="l">합계</td>' + cells(CONV_COLS, tm) + (withBtn ? '<td></td>' : '') + '</tr>';
-  var totR = '<tr class="tot noclick"><td class="l">합계</td>' + cells(FLOW_COLS, tm) + '</tr>';
+  var PCOLS = CONV_COLS.concat(FLOW_COLS); // 전환 + 유입을 표 하나로 (2026-12-07)
+  var totL = '<tr class="tot noclick"><td class="l">합계</td>' + cells(PCOLS, tm) + (withBtn ? '<td></td>' : '') + '</tr>';
   var bodyL = rows.map(function (x, i) {
     var btn = withBtn ? '<td class="btncell"><button class="dbtn" data-camp="' + h(x.id) + '" title="이 캠페인 일자별 성과">일자별</button></td>' : '';
-    return '<tr class="row' + (VIEW === 'ad' ? (CUR_MEDIA === 'google' ? (x.id === DRILL.adId && x.campaignId === DRILL.adCamp ? ' sel' : '') : ' noclick') : '') + '" data-i="' + i + '">' + nameCell(x) + cells(CONV_COLS, x.m) + btn + '</tr>';
+    return '<tr class="row' + (VIEW === 'ad' ? (CUR_MEDIA === 'google' ? (x.id === DRILL.adId && x.campaignId === DRILL.adCamp ? ' sel' : '') : ' noclick') : '') + '" data-i="' + i + '">' + nameCell(x) + cells(PCOLS, x.m) + btn + '</tr>';
   }).join('');
-  var bodyR = rows.map(function (x, i) { return '<tr class="row' + (VIEW === 'ad' ? (CUR_MEDIA === 'google' ? (x.id === DRILL.adId && x.campaignId === DRILL.adCamp ? ' sel' : '') : ' noclick') : '') + '" data-i="' + i + '">' + nameCell(x) + cells(FLOW_COLS, x.m) + '</tr>'; }).join('');
   var empty = '<tr><td class="empty" colspan="14">데이터 없음</td></tr>';
-  document.getElementById('t-left').innerHTML = headHtml(CONV_COLS, unitT, withBtn) + '<tbody>' + (rows.length ? totL + bodyL : empty) + '</tbody>';
-  document.getElementById('t-right').innerHTML = headHtml(FLOW_COLS, unitT, false) + '<tbody>' + (rows.length ? totR + bodyR : empty) + '</tbody>';
+  document.getElementById('t-left').innerHTML = headHtml(PCOLS, unitT, withBtn) + '<tbody>' + (rows.length ? totL + bodyL : empty) + '</tbody>';
 
-  syncRowHeights();
   // 이벤트: 정렬(두 박스 공유) · 드릴다운 · 일자별 버튼 · hover 동기화
-  ['t-left', 't-right'].forEach(function (id) {
+  ['t-left'].forEach(function (id) {
     var t = document.getElementById(id);
     t.querySelectorAll('th[data-sort]').forEach(function (th) {
       th.onclick = function () { var k = th.dataset.sort; if (SORT.key === k) SORT.dir = -SORT.dir; else SORT = { key: k, dir: k === 'name' ? 1 : -1 }; renderPerf(); };
@@ -995,20 +1078,21 @@ function renderPerf() {
         if (x.kind === 'product') { DRILL = { product: x.id, campaignId: null }; VIEW = 'campaign'; renderPerf(); }
         else if (x.kind === 'campaign') { DRILL = { product: x.product, campaignId: x.id }; VIEW = 'ad'; renderPerf(); }
         else if (x.kind === 'owner') { DRILL = { product: null, campaignId: null, owner: x.id }; VIEW = 'ad'; renderPerf(); }
-        else if (x.kind === 'ad' && CUR_MEDIA === 'google') { // 소재 선택·해제 → 아래 지면·연령·성별·시간이 따라감 (2026-12-03)
+        else if (x.kind === 'ad' && CUR_MEDIA === 'google') { // 소재 선택 → 소재 상세 창 (2026-12-07, 그전엔 아래 지면·연령·성별·시간만 따라갔음)
           if (DRILL.adId === x.id && DRILL.adCamp === x.campaignId) { DRILL.adId = null; DRILL.adGroupId = null; DRILL.adCamp = null; }
           else { DRILL.adId = x.id; DRILL.adGroupId = x.adGroupId || null; DRILL.adCamp = x.campaignId; }
           renderPerf();
         }
       };
-      tr.onmouseenter = function () { document.querySelectorAll('.twin tr[data-i="' + tr.dataset.i + '"]').forEach(function (o) { o.classList.add('hov'); }); };
-      tr.onmouseleave = function () { document.querySelectorAll('.twin tr.hov').forEach(function (o) { o.classList.remove('hov'); }); };
+      tr.onmouseenter = function () { document.querySelectorAll('#t-left tr[data-i="' + tr.dataset.i + '"]').forEach(function (o) { o.classList.add('hov'); }); };
+      tr.onmouseleave = function () { document.querySelectorAll('#t-left tr.hov').forEach(function (o) { o.classList.remove('hov'); }); };
     });
     t.querySelectorAll('.dbtn').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); openCampaignModal(b.dataset.camp); }; });
   });
   renderPlace();
   renderShop();
   if (CUR_MEDIA === 'shopping') { renderFlows(); renderFeed(); }
+  renderAdModal();
 }
 
 /* ── 쇼핑 상품·검색어 (2026-11-09) ──
@@ -1333,7 +1417,7 @@ function renderDim(id, P, label, cfg) {
   var tEl = $('tabs');
   tEl.innerHTML = PLACE_METRICS.map(function (c) { return '<button class="' + (MET === c.k ? 'active' : '') + '" data-k="' + c.k + '">' + c.t + '</button>'; }).join('');
   tEl.querySelectorAll('button').forEach(function (b) { b.onclick = function () { DIM_METRIC[id] = b.dataset.k; renderDims(); }; });
-  $('crumb').innerHTML = '<span class="cur">' + unitT + '별</span>' + (DRILL.product ? ' <span>›</span> ' + h(DRILL.product) : '') + (DRILL.campaignId && ix.camp[DRILL.campaignId] ? ' <span>›</span> ' + h(ix.camp[DRILL.campaignId].name) : '') + (DRILL.adId ? ' <span>›</span> <b>' + h(ix.ad[DRILL.adCamp + '|' + DRILL.adId] || DRILL.adId) + '</b>' + (GRP ? ' <span style="color:#B54708">이 소재가 속한 광고그룹 합계 (구글이 소재 단위로 주지 않음)</span>' : '') : '') + ' <span style="color:var(--faint)">· 위 성과 상세와 같은 단위' + (PV === 'ad' ? ' · 위 표에서 소재를 누르면 그 소재만' : ' · 행 클릭 시 하위로') + '</span>';
+  $('crumb').innerHTML = '<span class="cur">' + unitT + '별</span>' + (DRILL.product ? ' <span>›</span> ' + h(DRILL.product) : '') + (DRILL.campaignId && ix.camp[DRILL.campaignId] ? ' <span>›</span> ' + h(ix.camp[DRILL.campaignId].name) : '') + (DRILL.adId ? ' <span>›</span> <b>' + h(ix.ad[DRILL.adCamp + '|' + DRILL.adId] || DRILL.adId) + '</b>' + (GRP ? ' <span style="color:#B54708">이 소재가 속한 광고그룹 합계 (구글이 소재 단위로 주지 않음)</span>' : '') : '') + ' <span style="color:var(--faint)">· 위 성과 상세와 같은 단위' + (PV === 'ad' ? '' : ' · 행 클릭 시 하위로') + '</span>';
   var M = PLACE_METRICS.filter(function (c) { return c.k === MET; })[0];
   var keys = Object.keys(byRow).sort(function (a, b) { return byRow[b].all.cost - byRow[a].all.cost; });
   var MX = '<thead><tr><th class="l" style="cursor:default">' + unitT + '</th><th class="hl" style="cursor:default">전체</th>' + places.map(function (p) { return '<th style="cursor:default">' + h(p) + '</th>'; }).join('') + '</tr></thead>';
@@ -1373,7 +1457,103 @@ var DIM_CFG = [
     note: function () { return '구글애즈 시간대 리포트(광고그룹 단위, 계정 시간대, 그 시각부터 1시간) · 여러 날을 고르면 같은 시각끼리 합칩니다. 전환·ROAS는 구글 매체 전환 기준입니다. 구글이 이 데이터를 소재 단위로 주지 않아, 소재 보기에서는 광고그룹(같이 묶인 소재들) 단위로 보여 줍니다.'; } }
 ];
 function renderPlace() { renderDims(); }
-function renderDims() { DIM_CFG.forEach(function (c) { renderDim(c.id, c.data(), c.label, c); }); }
+var SEG_TAB = 'place', SEG_OPEN = {}; // ④ 세그먼트 상세: 한 번에 한 기준, 품목/캠페인별 표는 접어둠 (2026-12-07)
+function renderDims() {
+  var el = function (x) { return document.getElementById(x); };
+  el('seg-sec').style.display = CUR_MEDIA === 'google' ? '' : 'none';
+  el('seg-tabs').innerHTML = DIM_CFG.map(function (c) { return '<button class="' + (SEG_TAB === c.id ? 'active' : '') + '" data-i="' + c.id + '">' + (c.id === 'hour' ? '시간대' : c.label) + '</button>'; }).join('');
+  el('seg-tabs').onclick = function (ev) { var i = ev.target.dataset.i; if (i) { SEG_TAB = i; renderDims(); } };
+  DIM_CFG.forEach(function (c) {
+    renderDim(c.id, c.data(), c.label, c);
+    el(c.id + '-sec').classList.toggle('dt-hide', c.id !== SEG_TAB);
+    var open = !!SEG_OPEN[c.id], mb = el(c.id + '-more');
+    mb.style.display = el(c.id + '-mx').innerHTML ? '' : 'none';
+    el(c.id + '-mxbox').style.display = open ? '' : 'none';
+    mb.textContent = open ? '품목/캠페인/소재별 표 접기 ▴' : '품목/캠페인/소재별 표 펼치기 ▾';
+    mb.onclick = function () { SEG_OPEN[c.id] = !open; renderDims(); };
+  });
+}
+
+/* ── 소재 상세 창 (2026-12-07 사용자 지정) ──
+   성과 상세 [소재] 보기에서 행을 누르면 가운데 창으로: 그 소재만의 기간(위 기간 필터와 따로) → 요약 → 일자별 그래프 → 일자별/지면/연령/성별/시간대.
+   연령·성별·시간대는 구글이 광고그룹 단위로만 줘서 그 소재가 속한 광고그룹 합계다 (지면만 소재 단위). */
+var DT = { preset: 'd14', s: null, e: null, tab: 'day' }, dtChart = null;
+var DT_PRESETS = [{ k: 'd1', t: '어제', n: 1 }, { k: 'd7', t: '최근 7일', n: 7 }, { k: 'd14', t: '최근 14일', n: 14 }, { k: 'd30', t: '최근 30일', n: 30 }, { k: 'all', t: '전체', n: 0 }];
+var DT_TABS = [{ k: 'day', t: '일자별' }, { k: 'place', t: '지면' }, { k: 'age', t: '연령' }, { k: 'gender', t: '성별' }, { k: 'hour', t: '시간대' }];
+function dtPreset() {
+  var p = DT_PRESETS.filter(function (x) { return x.k === DT.preset; })[0]; if (!p) return;
+  DT.e = DATA.dates[DATA.dates.length - 1];
+  if (!p.n) { DT.s = DATA.dates[0]; return; }
+  var d = parseISO(DT.e); d.setDate(d.getDate() - (p.n - 1)); DT.s = iso(d);
+}
+function dtFindAd() {
+  var f = findCampaign(DRILL.adCamp); if (!f) return null;
+  var a = f.c.ads.filter(function (x) { return x.adId === DRILL.adId && (!DRILL.adGroupId || x.adGroupId === DRILL.adGroupId); })[0];
+  return a ? { a: a, c: f.c, product: f.product } : null;
+}
+function dtSegTable(cfg, f) {
+  var P = cfg.data(); if (!P || !P.rows.length) return '<div class="dt-note">' + cfg.label + ' 데이터가 아직 없습니다</div>';
+  var want = cfg.adLevel ? f.a.adId : f.a.adGroupId, by = {}, order = P.order.slice();
+  P.rows.forEach(function (x) {
+    if (x[0] < DT.s || x[0] > DT.e || x[1] !== f.c.campaignId || x[2] !== want) return;
+    if (order.indexOf(x[3]) < 0) order.push(x[3]);
+    addTotals(by[x[3]] || (by[x[3]] = emptyTotals()), { cost: x[4], impr: x[5], clicks: x[6], conv: x[7], convValue: x[8] });
+  });
+  var keys = order.filter(function (k) { return by[k] && (by[k].cost > 0 || by[k].impr > 0); });
+  if (!keys.length) return '<div class="dt-note">이 기간에 ' + cfg.label + ' 데이터 없음</div>';
+  var all = emptyTotals(); keys.forEach(function (k) { addTotals(all, by[k]); });
+  var maxC = Math.max.apply(null, keys.map(function (k) { return by[k].cost; }).concat([1]));
+  var row = function (name, t, tot) {
+    var m = metrics(t);
+    return '<tr class="' + (tot ? 'tot ' : '') + 'noclick"><td class="l">' + h(name) + '</td><td>' + won(m.cost) + '</td><td>' + (tot ? '100%' : '<span class="place-bar" style="width:' + Math.round(t.cost / maxC * 60) + 'px"></span>' + Math.round(all.cost > 0 ? t.cost / all.cost * 100 : 0) + '%') + '</td><td>' + cnt(m.impr) + '</td><td>' + (m.impr ? won(m.cpm) : '-') + '</td><td>' + cnt(m.clicks) + '</td><td>' + (m.impr ? pct2(m.ctr) : '-') + '</td><td>' + (m.clicks ? won(m.cpc) : '-') + '</td><td>' + cnt2(m.conv) + '</td><td>' + (m.clicks ? pct2(m.cvr) : '-') + '</td><td>' + won(m.convValue) + '</td><td class="hl">' + roasCell(m.roasGoogle, m.cost > 0) + '</td></tr>';
+  };
+  var note = cfg.adLevel ? '구글 매체 전환 기준이라 Cafe24 실매출과 다릅니다' : '<b>이 소재가 속한 광고그룹 합계입니다</b> (구글이 ' + cfg.label + ' 데이터를 소재 단위로 주지 않음) · 구글 매체 전환 기준';
+  return '<div class="dt-tb"><table><thead><tr><th class="l">' + cfg.label + '</th>' + ['비용', '비중', '노출', 'CPM', '클릭', 'CTR', 'CPC', '전환', 'CVR', '전환가치', '매체 ROAS'].map(function (t) { return '<th' + (t === '매체 ROAS' ? ' class="hl"' : '') + '>' + t + '</th>'; }).join('') + '</tr></thead><tbody>' + row('합계', all, true) + keys.map(function (k) { return row(k, by[k]); }).join('') + '</tbody></table></div><div class="dt-note">' + note + '</div>';
+}
+function drawAdModal() {
+  var host = document.getElementById('dt-det'), f = dtFindAd();
+  if (!f) { closeAdModal(); return; }
+  var a = f.a, cname = campDisplayName(f.product, f.c.type, f.c.name, f.c.subtype);
+  var label = a.adName && a.adName.trim() && a.adName.trim() !== '--' ? a.adName : (a.adGroup || a.adId);
+  var dates = DATA.dates.filter(function (d) { return d >= DT.s && d <= DT.e; });
+  var ms = dates.map(function (d) { return metrics(a.byDate[d] || emptyTotals()); });
+  var tm = metrics(sumRange(a.byDate, DT.s, DT.e));
+  var K = [['비용', won(tm.cost)], ['Cafe24 RAW매출', won(tm.orderAmount)], ['Cafe24 ROAS', tm.cost > 0 ? pct(tm.roasCafeRaw) : '-', 1], ['순ROAS', tm.cost > 0 ? pct(tm.roasCafe) : '-'], ['매체 ROAS', tm.cost > 0 ? pct(tm.roasGoogle) : '-'], ['Cafe24 전환수', cnt(tm.orderCount)]];
+  var body;
+  if (DT.tab === 'day') {
+    var cols = CONV_COLS.concat(FLOW_COLS), rows = [];
+    FULL_NUM = true;
+    try { for (var i = 0; i < dates.length; i++) if (!isEmptyM(ms[i])) rows.push('<tr class="noclick"><td class="l">' + mdwHtml(dates[i]) + '</td>' + cells(cols, ms[i]) + '</tr>'); } finally { FULL_NUM = false; }
+    body = '<div class="dt-tb"><table><thead><tr><th class="l">날짜</th>' + cols.map(thPlain).join('') + '</tr></thead><tbody>' + (rows.length ? '<tr class="tot noclick"><td class="l">합계</td>' + cells(cols, tm) + '</tr>' + rows.join('') : '<tr><td class="empty" colspan="14">이 기간에 데이터 없음</td></tr>') + '</tbody></table></div>';
+  } else body = dtSegTable(DIM_CFG.filter(function (c) { return c.id === DT.tab; })[0], f);
+  document.getElementById('dt-hd').innerHTML = '<div><div class="dt-nm">' + h(label) + '</div><div class="dt-up">' + h(f.product + ' › ' + cname + (a.adGroup ? ' › ' + a.adGroup : '')) + '</div></div><span class="dt-bdg">소재 상세</span><button class="dt-x" aria-label="닫기" onclick="closeAdModal()">×</button>';
+  var d0 = DATA.dates[0], d1 = DATA.dates[DATA.dates.length - 1];
+  host.innerHTML =
+    '<div class="dt-ctl"><span class="lb">이 소재 기간</span><div class="tabs">' + DT_PRESETS.map(function (p) { return '<button class="' + (DT.preset === p.k ? 'active' : '') + '" data-p="' + p.k + '">' + p.t + '</button>'; }).join('') + '</div>' +
+    '<input type="date" id="dt-s" value="' + DT.s + '" min="' + d0 + '" max="' + d1 + '"><span class="lb">~</span><input type="date" id="dt-e" value="' + DT.e + '" min="' + d0 + '" max="' + d1 + '"><span class="rg">' + rangeTxt(DT.s, DT.e) + '</span></div>' +
+    '<div class="dt-k">' + K.map(function (k) { return '<div' + (k[2] ? ' class="on"' : '') + '><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div></div>'; }).join('') + '</div>' +
+    '<div class="dt-card"><div class="dt-ch"><canvas id="dt-chart"></canvas></div></div>' +
+    '<div class="dt-card"><div class="tabs">' + DT_TABS.map(function (t) { return '<button class="' + (DT.tab === t.k ? 'active' : '') + '" data-t="' + t.k + '">' + t.t + '</button>'; }).join('') + '</div>' + body + '</div>';
+  if (dtChart) dtChart.destroy();
+  dtChart = new Chart(document.getElementById('dt-chart').getContext('2d'), roasBarConfig(dates, ms, 'roasCafeRaw'));
+  host.onclick = function (ev) {
+    var t = ev.target;
+    if (t.dataset.p) { DT.preset = t.dataset.p; dtPreset(); drawAdModal(); }
+    else if (t.dataset.t) { DT.tab = t.dataset.t; drawAdModal(); }
+  };
+  ['dt-s', 'dt-e'].forEach(function (id) { document.getElementById(id).onchange = function () {
+    var s = document.getElementById('dt-s').value, e = document.getElementById('dt-e').value; if (!s || !e) return; if (s > e) { var x = s; s = e; e = x; }
+    DT.s = s; DT.e = e; DT.preset = 'custom'; drawAdModal(); }; });
+}
+function renderAdModal() { // renderPerf 끝에서 호출 — 소재가 골라져 있으면 창을 띄운다
+  var open = VIEW === 'ad' && CUR_MEDIA === 'google' && !!DRILL.adId;
+  document.getElementById('dt-ov').classList.toggle('show', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (dtChart) { dtChart.destroy(); dtChart = null; }
+  if (open) { if (!DT.s || DT.preset !== 'custom') dtPreset(); drawAdModal(); }
+}
+function closeAdModal() { DRILL.adId = null; DRILL.adGroupId = null; DRILL.adCamp = null; renderPerf(); }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && DRILL.adId) closeAdModal(); });
 
 /* ── 캠페인 일자별 팝업 ── */
 var modalChart = null;
