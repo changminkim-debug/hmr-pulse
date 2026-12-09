@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+<head><script id="hmr-fetch-hook">(function(){if(!window.fetch||!window.crypto||!crypto.subtle)return;var of=window.fetch,M='{"hmr'+'Enc":1,',RE=new RegExp('\\{"hmr'+'Enc":1,[^{}]*\\}');function b(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}window.fetch=function(u){var p=of.apply(this,arguments),s=String(u&&u.url||u);if(/^https?:/i.test(s)&&s.indexOf(location.origin)!==0)return p;return p.then(function(r){var dk;try{dk=sessionStorage.getItem("hmr_dk")}catch(e){}if(!dk||!r.ok)return r;return r.clone().text().then(function(t){var m=t.indexOf(M)<0?null:t.match(RE);if(!m)return r;var E=JSON.parse(m[0]);return crypto.subtle.importKey("raw",b(dk),"AES-GCM",false,["decrypt"]).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b(E.iv)},k,b(E.ct))}).then(function(pt){return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip")),{status:r.status,statusText:r.statusText,headers:{"content-type":r.headers.get("content-type")||"text/plain"}})}).catch(function(){return r})})})}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>시간대별 광고비중</title>
