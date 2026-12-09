@@ -494,7 +494,7 @@ tr.row:hover td.hl,tr.hov td.hl{background:rgba(0,102,204,.09)}
     <div class="panel"><div class="tscroll"><table id="t-fd"></table></div><div id="fd-more"></div></div>
   </section>
 
-  <div class="ft">한끼통살 퍼포먼스 대시보드 · 자동 생성 2026. 12. 9. 오후 2:58:57</div>
+  <div class="ft">한끼통살 퍼포먼스 대시보드 · 자동 생성 2026. 12. 9. 오후 4:36:27</div>
 </main>
 
 <div class="modal-ov" id="modal-ov" onclick="if(event.target===this) closeCampaignModal()">
@@ -607,6 +607,8 @@ function metrics(t) {
     ctr: t.impr > 0 ? t.clicks / t.impr * 100 : 0,
     cvr: t.clicks > 0 ? t.conv / t.clicks * 100 : 0,
     cvrOrder: t.clicks > 0 ? t.orderCount / t.clicks * 100 : 0,
+    convGap: t.cost > 0 && t.orderCount > 0 ? t.conv / t.orderCount : null,   // 구글 전환수 ÷ Cafe24 주문수, 주문 0 이거나 비용이 빈 날은 계산 안 함
+    visitRate: t.clicks > 0 ? t.inflow / t.clicks * 100 : null,               // Cafe24 방문수 ÷ 구글 클릭수
     aov: t.orderCount > 0 ? t.orderAmount / t.orderCount : 0,
     cpc: t.clicks > 0 ? t.cost / t.clicks : 0,
     cpm: t.impr > 0 ? t.cost / t.impr * 1000 : 0,
@@ -970,6 +972,17 @@ var FLOW_COLS = [
   { k: 'cvr', t: 'CVR', f: function (m) { return pct2(m.cvr); }, tip: 'CVR = 매체 전환수 ÷ 클릭수' },
   { k: 'cpa', t: 'CPA', f: function (m) { return cpaTxt(m); }, tip: 'CPA = 비용 ÷ 매체 전환수 (구글 매체 전환 기준, Cafe24 주문 기준 아님)' }
 ];
+// 12/09: 구글 전환수(조회 완료 전환 포함)가 Cafe24 주문보다 얼마나 부풀었는지 소재 단위로 보는 열. 판단 기준은 Cafe24
+var GAP_COLS = [
+  { k: 'convGap', t: '전환 갭(배)', tip: '전환 갭 = 구글 전환수 ÷ Cafe24 주문수. 1배에 가까울수록 클릭해서 바로 산 주문이 많은 소재. 2.5배를 넘으면 구글이 과대평가하는 소재. 회색 = 비용 5만원 미만이거나 구글 전환 3건 미만 (표본이 작아 흔들림)',
+    f: function (m) {
+      if (m.convGap == null) return '-';
+      var c = m.cost < 50000 || m.conv < 3 ? 'var(--faint)' : m.convGap <= 1.5 ? 'var(--good)' : m.convGap > 2.5 ? 'var(--bad)' : '';
+      return '<span style="' + (c ? 'color:' + c + ';' : '') + 'font-weight:600">' + m.convGap.toFixed(2) + '</span>';
+    } },
+  { k: 'visitRate', t: '방문율', tip: '클릭 대비 방문율 = Cafe24 방문수 ÷ 구글 클릭수. 낮으면 잘못 누른 클릭이 많거나 페이지 이탈이 빠른 소재. 60% 미만 빨강',
+    f: function (m) { return m.visitRate == null ? '-' : '<span' + (m.visitRate < 60 ? ' style="color:var(--bad);font-weight:600"' : '') + '>' + Math.round(m.visitRate) + '%</span>'; } }
+];
 function cells(cols, m) { return cols.map(function (c) { return '<td' + (c.hl ? ' class="hl"' : '') + '>' + c.f(m) + '</td>'; }).join(''); }
 function thPlain(c) { return '<th style="cursor:default"' + (c.hl ? ' class="hl"' : '') + (c.tip ? ' title="' + c.tip + '"' : '') + '>' + c.t + '</th>'; }
 
@@ -1095,6 +1108,7 @@ function renderPerf() {
   document.getElementById('left-sub').textContent = rows.length + '개 ' + unitT + (VIEW !== 'ad' ? ' · 행 클릭 시 하위로' : CUR_MEDIA === 'google' ? ' · 소재를 누르면 그 소재의 기간별 성과와 세그먼트가 창으로 열립니다' : '');
 
   var PCOLS = CONV_COLS.concat(FLOW_COLS); // 전환 + 유입을 표 하나로 (2026-12-07)
+  if (CUR_MEDIA === 'google') { var gi = PCOLS.map(function (c) { return c.k; }).indexOf('roasCafeRaw') + 1; PCOLS = PCOLS.slice(0, gi).concat(GAP_COLS, PCOLS.slice(gi)); }
   var totL = '<tr class="tot noclick"><td class="l">합계</td>' + cells(PCOLS, tm) + (withBtn ? '<td></td>' : '') + '</tr>';
   var bodyL = rows.map(function (x, i) {
     var btn = withBtn ? '<td class="btncell"><button class="dbtn" data-camp="' + h(x.id) + '" title="이 캠페인 일자별 성과">일자별</button></td>' : '';
@@ -1698,11 +1712,12 @@ function xlBuild(sheets){
   return new Blob(chunks,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 
-var XL_METRIC_HEAD=['비용','노출수','클릭수','전환수','전환가치','매체ROAS(%)','Cafe24RAW매출','RAW ROAS(%)','Cafe24순매출','순ROAS(%)','주문수','유입수','CTR(%)','CVR(%)'];
+var XL_METRIC_HEAD=['비용','노출수','클릭수','전환수','전환가치','매체ROAS(%)','Cafe24RAW매출','RAW ROAS(%)','Cafe24순매출','순ROAS(%)','주문수','유입수','CTR(%)','CVR(%)','전환 갭(배)','클릭 대비 방문율(%)'];
 function xlMetricCells(m){
   return [XN(xlRound(m.cost)),XN(xlRound(m.impr)),XN(xlRound(m.clicks)),XN(xlRound(m.conv,2)),XN(xlRound(m.convValue)),
     XN(xlRound(m.roasGoogle,1)),XN(xlRound(m.orderAmount)),XN(xlRound(m.roasCafeRaw,1)),XN(xlRound(m.netRevenue)),XN(xlRound(m.roasCafe,1)),
-    XN(xlRound(m.orderCount)),XN(xlRound(m.inflow)),XN(xlRound(m.ctr,2)),XN(xlRound(m.cvr,2))];
+    XN(xlRound(m.orderCount)),XN(xlRound(m.inflow)),XN(xlRound(m.ctr,2)),XN(xlRound(m.cvr,2)),
+    m.convGap==null?XS(''):XN(xlRound(m.convGap,2)),m.visitRate==null?XS(''):XN(xlRound(m.visitRate))];
 }
 
 function exportExcel(){
