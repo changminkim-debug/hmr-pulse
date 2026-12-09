@@ -57,6 +57,7 @@ body.m-tiktok .band-logo{padding:0;background:#000}
 .seg button:hover{color:var(--ink)}
 .seg button.active{background:var(--ac);color:#fff;font-weight:700}
 .seg button.active .d{display:inline;font-weight:500}
+.seg button:disabled{opacity:.35;cursor:default}
 .custom-wrap{position:relative}
 .custom-tog{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:8px;padding:5px 11px;font:600 12.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
 .custom-tog:hover{border-color:#cfd5e1}
@@ -389,6 +390,11 @@ tr.row:hover td.hl,tr.hov td.hl{background:rgba(0,102,204,.09)}
       </div>
     </div>
     <div class="bar-row">
+      <span class="bar-lbl">월별</span>
+      <div class="seg" id="year-seg"></div>
+      <div class="seg" id="month-seg"></div>
+    </div>
+    <div class="bar-row">
       <span class="bar-lbl">품목</span>
       <div class="chips" id="product-chips"></div>
       <div class="spacer"></div>
@@ -488,7 +494,7 @@ tr.row:hover td.hl,tr.hov td.hl{background:rgba(0,102,204,.09)}
     <div class="panel"><div class="tscroll"><table id="t-fd"></table></div><div id="fd-more"></div></div>
   </section>
 
-  <div class="ft">한끼통살 퍼포먼스 대시보드 · 자동 생성 2026. 12. 9. 오후 1:42:50</div>
+  <div class="ft">한끼통살 퍼포먼스 대시보드 · 자동 생성 2026. 12. 9. 오후 2:58:57</div>
 </main>
 
 <div class="modal-ov" id="modal-ov" onclick="if(event.target===this) closeCampaignModal()">
@@ -662,6 +668,33 @@ function renderPeriods() {
   el.innerHTML = html;
   el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { DAY_PICK = null; CUR_PERIOD = b.dataset.p; renderAll(); }; });
   document.getElementById('custom-apply').classList.toggle('active', CUR_PERIOD === 'custom');
+  renderMonths();
+}
+/* ── 월별 (12/09 사용자 요청): 연 → 월을 누르면 그 달 1일~말일(데이터 있는 날까지)로 기간이 바뀜 ── */
+var PICK_YEAR = null;
+function pickMonthRange(y, m) { // 데이터 범위로 자른 그 달의 [시작, 끝], 데이터가 없으면 null
+  var dates = DATA.dates; if (!dates.length) return null;
+  var a = iso(new Date(y, m - 1, 1)), b = iso(new Date(y, m, 0));
+  if (b < dates[0] || a > dates[dates.length - 1]) return null;
+  return [a < dates[0] ? dates[0] : a, b > dates[dates.length - 1] ? dates[dates.length - 1] : b];
+}
+function renderMonths() {
+  var dates = DATA.dates, ys = document.getElementById('year-seg'), ms = document.getElementById('month-seg');
+  if (!dates.length) { ys.innerHTML = ms.innerHTML = ''; return; }
+  var r = getRange(CUR_PERIOD), y0 = +dates[0].slice(0, 4), y1 = +dates[dates.length - 1].slice(0, 4) + 1;
+  if (!PICK_YEAR) PICK_YEAR = +r[1].slice(0, 4);
+  var yh = '', mh = '';
+  for (var y = y0; y <= y1; y++) yh += '<button class="' + (y === PICK_YEAR ? 'active' : '') + '" data-y="' + y + '">' + y + '</button>';
+  for (var m = 1; m <= 12; m++) {
+    var mr = pickMonthRange(PICK_YEAR, m), on = mr && CUR_PERIOD === 'custom' && !DAY_PICK && mr[0] === r[0] && mr[1] === r[1];
+    mh += '<button class="' + (on ? 'active' : '') + '" data-m="' + m + '"' + (mr ? '' : ' disabled title="데이터 없음"') + '>' + m + '월</button>';
+  }
+  ys.innerHTML = yh; ms.innerHTML = mh;
+  ys.querySelectorAll('button').forEach(function (b) { b.onclick = function () { PICK_YEAR = +b.dataset.y; renderMonths(); }; });
+  ms.querySelectorAll('button').forEach(function (b) { b.onclick = function () {
+    var mr = pickMonthRange(PICK_YEAR, +b.dataset.m); if (!mr) return;
+    DAY_PICK = null; CUSTOM_RANGE = { start: mr[0], end: mr[1] }; CUR_PERIOD = 'custom'; renderAll();
+  }; });
 }
 function applyCustomRange() {
   var s = document.getElementById('custom-start').value, e = document.getElementById('custom-end').value;
