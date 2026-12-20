@@ -49,6 +49,11 @@ jobs:
           npx playwright install --with-deps chrome > /dev/null
           pip install -q openpyxl
 
+      - name: BQ 키 파일 (Cafe24 공용 토큰 hmr._cafe24_token 읽기·갱신)
+        run: mkdir -p credentials && printf '%s' "$BQ_SA_JSON" > credentials/bq-loader.json
+        env:
+          BQ_SA_JSON: ${{ secrets.BQ_SA_JSON }}
+
       - name: 수집 → 검증 → 배포
         run: node scripts/google-da-cloud.js ${{ github.event.inputs.force == 'true' && '--force' || '' }}
         env:
@@ -57,6 +62,11 @@ jobs:
           CAFE24_ID: ${{ secrets.CAFE24_ID }}
           CAFE24_PW: ${{ secrets.CAFE24_PW }}
           CAFE24_HEADLESS: 'true'
+          CAFE24_MALL_ID: ${{ secrets.CAFE24_MALL_ID }}
+          CAFE24_CLIENT_ID: ${{ secrets.CAFE24_CLIENT_ID }}
+          CAFE24_CLIENT_SECRET: ${{ secrets.CAFE24_CLIENT_SECRET }}
+          CAFE24_REDIRECT_URI: ${{ secrets.CAFE24_REDIRECT_URI }}
+          CAFE24_API_VERSION: ${{ secrets.CAFE24_API_VERSION }}
           GITHUB_TOKEN: ${{ secrets.PULSE_TOKEN }}
           GITHUB_PAGES_REPO: changminkim-debug/hmr-pulse
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
